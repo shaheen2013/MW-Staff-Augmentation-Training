@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 1: Mindset &amp; Cultural Intelligence — Ready for the US</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════
+       DESIGN TOKENS — Corporate Craft (Projection / Dark)
+       Philosophy: Structured authority adapted for projection screens.
+       Same typographic grammar as the printed scenario cards, re-keyed
+       for a dark background and viewport-relative scale.
+       ═══════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── Color: Dark Mode (default — projection) ──────────────────── */
+      --bg-primary:          #0F1923;
+      --bg-secondary:        #162030;
+      --bg-tertiary:         #1A2D42;
+      --bg-inverse:          #F0F4F8;
+
+      --text-primary:        #F0F4F8;
+      --text-secondary:      #B8CEDF;
+      --text-tertiary:       #7A9BB8;
+
+      --border-primary:      #2A3F56;
+      --border-secondary:    #1E3048;
+      --accent:              #4A90D9;
+      --accent-hover:        #6AABF7;
+
+      /* Scenario card accent colours (for workshop slide) */
+      --c1:                  #4A7FC0;
+      --c2:                  #3A9E7A;
+      --c3:                  #C4723A;
+
+      /* Table */
+      --tbl-header:          #1A2D42;
+      --tbl-row-alt:         #162030;
+      --tbl-border:          #253849;
+
+      /* ── Typography ───────────────────────────────────────────────── */
+      --ff:                  'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+      --ff-mono:             'Source Code Pro', 'Courier New', monospace;
+
+      /* vw-based scale — slides scale with window width automatically */
+      --fs-xs:               0.75vw;    /* ~9.6px @ 1280px — counter, meta labels */
+      --fs-sm:               0.95vw;    /* ~12px — captions, eyebrows */
+      --fs-base:             1.3vw;     /* ~16.6px — body text */
+      --fs-md:               1.65vw;    /* ~21px — talking points, table cells */
+      --fs-lg:               2.1vw;     /* ~27px — section subheads, value names */
+      --fs-xl:               3vw;       /* ~38px — slide titles */
+      --fs-2xl:              4vw;       /* ~51px — big titles */
+      --fs-3xl:              5.5vw;     /* ~70px — hero title */
+
+      --fw-light:            300;
+      --fw-normal:           400;
+      --fw-semi:             600;
+      --fw-bold:             700;
+
+      --lh-tight:            1.1;
+      --lh-snug:             1.25;
+      --lh-normal:           1.45;
+      --lh-relaxed:          1.65;
+
+      --ls-tight:            -0.02em;
+      --ls-normal:           0em;
+      --ls-wide:             0.06em;
+      --ls-wider:            0.10em;
+
+      /* ── Spacing — vw-relative to stay proportional ───────────────── */
+      --sp-1:                0.3vw;
+      --sp-2:                0.5vw;
+      --sp-3:                0.75vw;
+      --sp-4:                1vw;
+      --sp-5:                1.5vw;
+      --sp-6:                2vw;
+      --sp-7:                3vw;
+      --sp-8:                4vw;
+
+      /* ── Slide geometry ───────────────────────────────────────────── */
+      --slide-ph:            6.5%;     /* horizontal padding */
+      --slide-pt:            4.5%;     /* top padding */
+      --slide-pb:            5%;       /* bottom padding (leaves room for chrome) */
+      --progress-h:          0.35vw;
+
+      /* ── Shape ────────────────────────────────────────────────────── */
+      --r-sm:                0.25vw;
+      --r-md:                0.5vw;
+      --r-lg:                0.75vw;
+
+      --bw-hair:             1px;
+      --bw-thin:             1.5px;
+      --bw-thick:            0.3vw;
+      --bw-stripe:           0.45vw;
+
+      /* ── Motion ───────────────────────────────────────────────────── */
+      --dur-fast:            150ms;
+      --dur-normal:          250ms;
+      --ease:                cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out:            cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    /* ── Light Mode Override ─────────────────────────────────────────── */
+    [data-theme="light"] {
+      --bg-primary:          #FFFFFF;
+      --bg-secondary:        #F4F7FA;
+      --bg-tertiary:         #E8EFF8;
+      --bg-inverse:          #111827;
+
+      --text-primary:        #111827;
+      --text-secondary:      #374151;
+      --text-tertiary:       #6B7280;
+
+      --border-primary:      #CDD5E0;
+      --border-secondary:    #E1E8F0;
+      --accent:              #1A4F8A;
+
+      --c1:                  #1A4F8A;
+      --c2:                  #1A6B50;
+      --c3:                  #8B3A00;
+
+      --tbl-header:          #E8EFF8;
+      --tbl-row-alt:         #F4F7FA;
+      --tbl-border:          #CDD5E0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       RESET
+       ═══════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PAGE + WRAPPER
+       ═══════════════════════════════════════════════════════════════════ */
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: #060D14;
+      font-family: var(--ff);
+    }
+
+    [data-theme="light"] body {
+      background: #D0D8E4;
+    }
+
+    .deck-wrapper {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Theme toggle — floats above the deck */
+    .theme-toggle {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 200;
+      font-family: var(--ff);
+      font-size: 11px;
+      font-weight: var(--fw-semi);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-out),
+                  background var(--dur-fast) var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="light"] .theme-toggle {
+      color: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="light"] .theme-toggle:hover {
+      color: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       DECK — 16:9 container
+       ═══════════════════════════════════════════════════════════════════ */
+    .deck {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--bg-primary);
+      overflow: hidden;
+      cursor: pointer;
+      transition: background var(--dur-normal) var(--ease-out);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE BASE
+       ═══════════════════════════════════════════════════════════════════ */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: var(--slide-pt) var(--slide-ph) var(--slide-pb);
+      overflow: hidden;
+    }
+
+    .slide--active { display: flex; }
+
+    /* ── Shared slide text patterns ──────────────────────────────────── */
+    .eyebrow {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      color: var(--accent);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      margin-bottom: var(--sp-2);
+      flex-shrink: 0;
+    }
+
+    .slide-title {
+      font-size: var(--fs-xl);
+      font-weight: var(--fw-bold);
+      color: var(--text-primary);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--ls-tight);
+      margin-bottom: var(--sp-5);
+      flex-shrink: 0;
+    }
+
+    .rule {
+      flex-shrink: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--border-primary);
+      margin: var(--sp-3) 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE CHROME
+       ═══════════════════════════════════════════════════════════════════ */
+    .slide-counter {
+      position: absolute;
+      bottom: 1.2%;
+      right: var(--slide-ph);
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-semi);
+      color: var(--text-tertiary);
+      letter-spacing: var(--ls-wider);
+      z-index: 50;
+    }
+
+    .nav-hint {
+      position: absolute;
+      bottom: 1.2%;
+      left: var(--slide-ph);
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+      letter-spacing: var(--ls-wide);
+      opacity: 0.45;
+      z-index: 50;
+      transition: opacity 0.6s var(--ease-out);
+    }
+
+    .nav-hint--hidden { opacity: 0; }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: var(--progress-h);
+      background: var(--border-secondary);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width var(--dur-normal) var(--ease-out);
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 1 — WELCOME
+       ═══════════════════════════════════════════════════════════════════ */
+    .slide--welcome {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .welcome-eyebrow {
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-semi);
+      color: var(--text-tertiary);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      margin-bottom: var(--sp-5);
+    }
+
+    .welcome-title {
+      font-size: var(--fs-3xl);
+      font-weight: var(--fw-bold);
+      color: var(--text-primary);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--ls-tight);
+      margin-bottom: var(--sp-4);
+    }
+
+    .welcome-rule {
+      width: 5vw;
+      height: 0.35vw;
+      background: var(--accent);
+      border-radius: 999px;
+      margin: 0 auto var(--sp-5);
+    }
+
+    .welcome-subtitle {
+      font-size: var(--fs-base);
+      font-weight: var(--fw-semi);
+      color: var(--text-secondary);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+
+    .welcome-meta {
+      margin-top: var(--sp-7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-6);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    .meta-label {
+      font-size: calc(var(--fs-xs) * 0.85);
+      font-weight: var(--fw-bold);
+      color: var(--text-tertiary);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-semi);
+      color: var(--text-secondary);
+    }
+
+    .meta-sep {
+      width: 1px;
+      height: 2.5vw;
+      background: var(--border-primary);
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 2 — STAFF AUGMENTATION
+       ═══════════════════════════════════════════════════════════════════ */
+    .contrast-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      flex: 1;
+      margin-bottom: var(--sp-4);
+    }
+
+    .contrast-row {
+      display: grid;
+      grid-template-columns: 6vw 1fr;
+      gap: var(--sp-4);
+      align-items: center;
+      padding: var(--sp-3) var(--sp-5);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-primary);
+      flex: 1;
+    }
+
+    .contrast-row--no {
+      background: rgba(255,255,255,0.02);
+      opacity: 0.5;
+    }
+
+    [data-theme="light"] .contrast-row--no {
+      background: rgba(0,0,0,0.02);
+      opacity: 0.5;
+    }
+
+    .contrast-row--yes {
+      background: var(--bg-tertiary);
+      border-color: var(--accent);
+    }
+
+    .cr-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    .cr-icon {
+      font-size: var(--fs-lg);
+      line-height: 1;
+    }
+
+    .cr-tag {
+      font-size: calc(var(--fs-xs) * 0.9);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+    }
+
+    .contrast-row--no .cr-tag  { color: var(--text-tertiary); }
+    .contrast-row--yes .cr-tag { color: var(--accent); }
+
+    .cr-text {
+      font-size: var(--fs-md);
+      line-height: var(--lh-snug);
+      font-weight: var(--fw-semi);
+    }
+
+    .contrast-row--no  .cr-text {
+      color: var(--text-secondary);
+      font-weight: var(--fw-normal);
+      text-decoration: line-through;
+      text-decoration-color: var(--border-primary);
+    }
+
+    .contrast-row--yes .cr-text { color: var(--text-primary); }
+
+    .pull-quote {
+      border-left: var(--bw-thick) solid var(--accent);
+      padding: var(--sp-3) var(--sp-5);
+      background: var(--bg-tertiary);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      flex-shrink: 0;
+    }
+
+    .pull-quote p {
+      font-size: var(--fs-base);
+      font-style: italic;
+      line-height: var(--lh-relaxed);
+      color: var(--text-secondary);
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 3 — US WORKPLACE VALUES
+       ═══════════════════════════════════════════════════════════════════ */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: var(--sp-3);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .value-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-top: var(--bw-stripe) solid var(--accent);
+      border-radius: var(--r-md);
+      padding: var(--sp-4) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+      overflow: hidden;
+    }
+
+    .v-num {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      color: var(--accent);
+      letter-spacing: var(--ls-wider);
+      line-height: 1;
+    }
+
+    .v-name {
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-bold);
+      color: var(--text-primary);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--ls-tight);
+    }
+
+    .v-def {
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      line-height: var(--lh-normal);
+      margin-top: auto;
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 4 — COMPARISON TABLE
+       ═══════════════════════════════════════════════════════════════════ */
+    .table-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: var(--r-md);
+      border: 1px solid var(--tbl-border);
+    }
+
+    .ctable {
+      width: 100%;
+      border-collapse: collapse;
+      height: 100%;
+    }
+
+    .ctable thead th {
+      background: var(--tbl-header);
+      padding: var(--sp-3) var(--sp-5);
+      text-align: left;
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--tbl-border);
+      white-space: nowrap;
+    }
+
+    .ctable thead th:first-child { color: var(--text-secondary); }
+    .ctable thead th:last-child  { color: var(--accent); }
+
+    .ctable tbody td {
+      padding: var(--sp-3) var(--sp-5);
+      font-size: var(--fs-md);
+      line-height: var(--lh-normal);
+      border-bottom: 1px solid var(--tbl-border);
+      vertical-align: middle;
+    }
+
+    .ctable tbody td:first-child {
+      color: var(--text-secondary);
+      width: 48%;
+    }
+
+    .ctable tbody td:last-child {
+      color: var(--text-primary);
+      font-weight: var(--fw-semi);
+      width: 52%;
+    }
+
+    .ctable tbody tr:nth-child(even) td {
+      background: var(--tbl-row-alt);
+    }
+
+    .ctable tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 5 — SCENARIO WORKSHOP
+       ═══════════════════════════════════════════════════════════════════ */
+    .slide--workshop {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activity-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-lg);
+      padding: var(--sp-6) var(--sp-7);
+      width: 62%;
+    }
+
+    .act-eyebrow {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      color: var(--accent);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      margin-bottom: var(--sp-2);
+    }
+
+    .act-title {
+      font-size: var(--fs-xl);
+      font-weight: var(--fw-bold);
+      color: var(--text-primary);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--ls-tight);
+      margin-bottom: var(--sp-4);
+    }
+
+    .act-meta {
+      display: flex;
+      gap: var(--sp-5);
+      margin-bottom: var(--sp-4);
+    }
+
+    .act-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+    }
+
+    .scenario-tags {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      margin: var(--sp-4) 0;
+    }
+
+    .s-tag {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-2) var(--sp-3);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-secondary);
+      background: var(--bg-tertiary);
+    }
+
+    .s-dot {
+      width: 0.7vw;
+      height: 0.7vw;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .s-tag--1 .s-dot { background: var(--c1); }
+    .s-tag--2 .s-dot { background: var(--c2); }
+    .s-tag--3 .s-dot { background: var(--c3); }
+
+    .s-num {
+      font-size: calc(var(--fs-xs) * 0.95);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+    }
+
+    .s-tag--1 .s-num { color: var(--c1); }
+    .s-tag--2 .s-num { color: var(--c2); }
+    .s-tag--3 .s-num { color: var(--c3); }
+
+    .s-name {
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-semi);
+      color: var(--text-primary);
+    }
+
+    .act-instruction {
+      font-size: var(--fs-sm);
+      font-style: italic;
+      color: var(--text-tertiary);
+      line-height: var(--lh-normal);
+      border-top: 1px solid var(--border-secondary);
+      padding-top: var(--sp-3);
+      margin-top: var(--sp-2);
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 6 — OWNERSHIP MINDSET
+       ═══════════════════════════════════════════════════════════════════ */
+    .ownership-quote {
+      border-left: var(--bw-thick) solid var(--accent);
+      padding: var(--sp-3) var(--sp-5);
+      margin-bottom: var(--sp-6);
+      flex-shrink: 0;
+    }
+
+    .ownership-quote p {
+      font-size: var(--fs-lg);
+      font-style: italic;
+      font-weight: var(--fw-light);
+      color: var(--text-primary);
+      line-height: var(--lh-relaxed);
+      letter-spacing: -0.01em;
+    }
+
+    .mindset-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      flex: 1;
+    }
+
+    .mindset-row {
+      display: grid;
+      grid-template-columns: 11vw 1fr;
+      align-items: start;
+      gap: var(--sp-4);
+    }
+
+    .ms-label {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      padding-top: 0.3vw;
+      line-height: var(--lh-normal);
+    }
+
+    .mindset-row--task .ms-label      { color: var(--text-tertiary); }
+    .mindset-row--ownership .ms-label { color: var(--accent); }
+
+    .ms-text {
+      font-size: var(--fs-md);
+      line-height: var(--lh-normal);
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--r-sm);
+      flex: 1;
+    }
+
+    .mindset-row--task .ms-text {
+      color: var(--text-tertiary);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-secondary);
+      font-style: italic;
+    }
+
+    [data-theme="light"] .mindset-row--task .ms-text {
+      background: rgba(0,0,0,0.02);
+    }
+
+    .mindset-row--ownership .ms-text {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--accent);
+      font-weight: var(--fw-semi);
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SLIDE 7 — KEY TAKEAWAYS
+       ═══════════════════════════════════════════════════════════════════ */
+    .takeaway-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .takeaway-item {
+      display: grid;
+      grid-template-columns: 3vw 1fr;
+      align-items: center;
+      gap: var(--sp-4);
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-secondary);
+      background: var(--bg-secondary);
+      flex: 1;
+    }
+
+    .ta-num {
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-bold);
+      color: var(--accent);
+      line-height: 1;
+      text-align: center;
+    }
+
+    .ta-text {
+      font-size: var(--fs-base);
+      color: var(--text-primary);
+      line-height: var(--lh-normal);
+      font-weight: var(--fw-semi);
+    }
+
+    .session-preview {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border-secondary);
+      padding-top: var(--sp-3);
+      margin-top: var(--sp-2);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .sp-label {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      font-weight: var(--fw-semi);
+    }
+
+    .sp-text {
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+    }
+
+    .sp-arrow {
+      color: var(--accent);
+      font-size: var(--fs-sm);
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════════════
+       REDUCED MOTION
+       ═══════════════════════════════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill, .deck, .theme-toggle {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-wrapper">
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle presentation theme">
+    Light
+  </button>
+
+  <div class="deck" id="deck" role="main">
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 1 — WELCOME
+         ═══════════════════════════════════════════════ -->
+    <section class="slide slide--welcome slide--active"
+             id="slide-1"
+             aria-label="Slide 1 of 7: Welcome">
+
+      <p class="welcome-eyebrow">Week 1 of 3 &nbsp;·&nbsp; Mindset &amp; Cultural Intelligence</p>
+      <h1 class="welcome-title">Ready for the US</h1>
+      <div class="welcome-rule" role="presentation"></div>
+      <p class="welcome-subtitle">Staff Augmentation Readiness Training &nbsp;·&nbsp; Session 1</p>
+
+      <div class="welcome-meta">
+        <div class="meta-item">
+          <span class="meta-label">Duration</span>
+          <span class="meta-val">105 minutes</span>
+        </div>
+        <div class="meta-sep" role="presentation"></div>
+        <div class="meta-item">
+          <span class="meta-label">Format</span>
+          <span class="meta-val">Interactive Workshop</span>
+        </div>
+        <div class="meta-sep" role="presentation"></div>
+        <div class="meta-item">
+          <span class="meta-label">Audience</span>
+          <span class="meta-val">Senior Professionals</span>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 2 — STAFF AUGMENTATION
+         ═══════════════════════════════════════════════ -->
+    <section class="slide"
+             id="slide-2"
+             aria-label="Slide 2 of 7: What Is Staff Augmentation?">
+
+      <p class="eyebrow">Segment 2</p>
+      <h1 class="slide-title">What Is Staff Augmentation?</h1>
+
+      <div class="contrast-rows">
+        <div class="contrast-row contrast-row--no" aria-label="Not this:">
+          <div class="cr-badge">
+            <span class="cr-icon" aria-hidden="true">✗</span>
+            <span class="cr-tag">Not this</span>
+          </div>
+          <p class="cr-text">A vendor delivering tasks from a distance</p>
+        </div>
+        <div class="contrast-row contrast-row--yes" aria-label="This:">
+          <div class="cr-badge">
+            <span class="cr-icon" aria-hidden="true">✓</span>
+            <span class="cr-tag">This</span>
+          </div>
+          <p class="cr-text">An embedded team member — remote, but fully present</p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        <p>"The client doesn't think of you as a vendor. They think of you as a team member — one who happens to be remote. That distinction changes everything."</p>
+      </blockquote>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 3 — US WORKPLACE VALUES
+         ═══════════════════════════════════════════════ -->
+    <section class="slide"
+             id="slide-3"
+             aria-label="Slide 3 of 7: US Workplace Values">
+
+      <p class="eyebrow">Segment 3</p>
+      <h1 class="slide-title">US Workplace Values</h1>
+
+      <div class="value-grid" role="list">
+        <div class="value-card" role="listitem">
+          <span class="v-num" aria-hidden="true">01</span>
+          <h2 class="v-name">Directness</h2>
+          <p class="v-def">Honest feedback is professional respect — not aggression.</p>
+        </div>
+        <div class="value-card" role="listitem">
+          <span class="v-num" aria-hidden="true">02</span>
+          <h2 class="v-name">Ownership</h2>
+          <p class="v-def">Own the outcome, not just the task. Raise problems you see.</p>
+        </div>
+        <div class="value-card" role="listitem">
+          <span class="v-num" aria-hidden="true">03</span>
+          <h2 class="v-name">Proactivity</h2>
+          <p class="v-def">Know what needs to be done — and do it, or propose it.</p>
+        </div>
+        <div class="value-card" role="listitem">
+          <span class="v-num" aria-hidden="true">04</span>
+          <h2 class="v-name">Results over Effort</h2>
+          <p class="v-def">Outcomes are what get measured. Effort is invisible.</p>
+        </div>
+        <div class="value-card" role="listitem">
+          <span class="v-num" aria-hidden="true">05</span>
+          <h2 class="v-name">Flat Hierarchy</h2>
+          <p class="v-def">Challenge ideas. Ask questions. Contribute in every meeting.</p>
+        </div>
+        <div class="value-card" role="listitem">
+          <span class="v-num" aria-hidden="true">06</span>
+          <h2 class="v-name">Time = Commitment</h2>
+          <p class="v-def">"Thursday" is a promise — not a rough estimate.</p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 4 — BANGLADESH VS. US
+         ═══════════════════════════════════════════════ -->
+    <section class="slide"
+             id="slide-4"
+             aria-label="Slide 4 of 7: Bangladesh vs US Work Culture">
+
+      <p class="eyebrow">Segment 4</p>
+      <h1 class="slide-title">Side by Side: Bangladesh vs. US</h1>
+
+      <div class="table-wrap">
+        <table class="ctable" aria-label="Cultural norms comparison">
+          <thead>
+            <tr>
+              <th scope="col">Bangladesh Norm</th>
+              <th scope="col">US Norm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Deference to authority — managers are rarely questioned</td>
+              <td>Flat culture — everyone is expected to contribute ideas</td>
+            </tr>
+            <tr>
+              <td>Silence in meetings is respectful</td>
+              <td>Silence reads as disengaged or unprepared</td>
+            </tr>
+            <tr>
+              <td>"I'll try" or "I'll see" means maybe</td>
+              <td>Saying "yes" means you're committing to do it</td>
+            </tr>
+            <tr>
+              <td>Pointing out a colleague's error is uncomfortable</td>
+              <td>Raising concerns early is expected and valued</td>
+            </tr>
+            <tr>
+              <td>Long hours show dedication</td>
+              <td>Results on time show dedication</td>
+            </tr>
+            <tr>
+              <td>Wait for full clarity before starting</td>
+              <td>Start with what you know; clarify as you go</td>
+            </tr>
+            <tr>
+              <td>Avoid delivering bad news</td>
+              <td>Deliver bad news early — and always with a plan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 5 — SCENARIO WORKSHOP
+         ═══════════════════════════════════════════════ -->
+    <section class="slide slide--workshop"
+             id="slide-5"
+             aria-label="Slide 5 of 7: Scenario Workshop">
+
+      <div class="activity-card">
+        <p class="act-eyebrow">Segment 5</p>
+        <h1 class="act-title">Scenario Workshop</h1>
+
+        <div class="act-meta">
+          <div class="act-meta-item">
+            <span aria-hidden="true">⏱</span>
+            <span>25 minutes</span>
+          </div>
+          <div class="act-meta-item">
+            <span aria-hidden="true">👥</span>
+            <span>Groups of 3–4</span>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="scenario-tags" role="list" aria-label="Scenario cards">
+          <div class="s-tag s-tag--1" role="listitem">
+            <div class="s-dot" aria-hidden="true"></div>
+            <span class="s-num">01</span>
+            <span class="s-name">The Vague Assignment</span>
+          </div>
+          <div class="s-tag s-tag--2" role="listitem">
+            <div class="s-dot" aria-hidden="true"></div>
+            <span class="s-num">02</span>
+            <span class="s-name">The Blunt Message</span>
+          </div>
+          <div class="s-tag s-tag--3" role="listitem">
+            <div class="s-dot" aria-hidden="true"></div>
+            <span class="s-num">03</span>
+            <span class="s-name">The Technical Disagreement</span>
+          </div>
+        </div>
+
+        <p class="act-instruction">
+          Discuss each card with your group, then role-play one response. Your trainer will call time.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 6 — OWNERSHIP MINDSET
+         ═══════════════════════════════════════════════ -->
+    <section class="slide"
+             id="slide-6"
+             aria-label="Slide 6 of 7: The Ownership Mindset">
+
+      <p class="eyebrow">Segment 6</p>
+      <h1 class="slide-title">The Ownership Mindset</h1>
+
+      <blockquote class="ownership-quote">
+        <p>"You are not just a resource filling a seat. You are a trusted professional representing yourself, your company, and your country. Act accordingly — and the results will follow."</p>
+      </blockquote>
+
+      <div class="mindset-rows">
+        <div class="mindset-row mindset-row--task">
+          <span class="ms-label">Task Mindset</span>
+          <p class="ms-text">"I built what was in the ticket."</p>
+        </div>
+        <div class="mindset-row mindset-row--ownership">
+          <span class="ms-label">Ownership Mindset</span>
+          <p class="ms-text">"I built it, tested it, flagged a related issue I noticed, and updated the ticket with what I found."</p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         SLIDE 7 — KEY TAKEAWAYS
+         ═══════════════════════════════════════════════ -->
+    <section class="slide"
+             id="slide-7"
+             aria-label="Slide 7 of 7: Key Takeaways">
+
+      <p class="eyebrow">Session 1 Wrap-Up</p>
+      <h1 class="slide-title">Key Takeaways</h1>
+
+      <ol class="takeaway-list">
+        <li class="takeaway-item">
+          <span class="ta-num" aria-hidden="true">1</span>
+          <p class="ta-text">You are a team member — not a vendor. Act like one.</p>
+        </li>
+        <li class="takeaway-item">
+          <span class="ta-num" aria-hidden="true">2</span>
+          <p class="ta-text">US workplace culture values directness, ownership, proactivity, and results.</p>
+        </li>
+        <li class="takeaway-item">
+          <span class="ta-num" aria-hidden="true">3</span>
+          <p class="ta-text">Cultural differences are real but navigable — awareness is the first step.</p>
+        </li>
+        <li class="takeaway-item">
+          <span class="ta-num" aria-hidden="true">4</span>
+          <p class="ta-text">Silence, vagueness, and waiting for instructions are red flags to US clients.</p>
+        </li>
+        <li class="takeaway-item">
+          <span class="ta-num" aria-hidden="true">5</span>
+          <p class="ta-text">The ownership mindset is the foundation of every successful US engagement.</p>
+        </li>
+      </ol>
+
+      <div class="session-preview">
+        <span class="sp-label">Next</span>
+        <span class="sp-text">Session 2 — Communication &amp; Collaboration</span>
+        <span class="sp-arrow" aria-hidden="true">→</span>
+      </div>
+
+    </section>
+
+
+    <!-- ── Slide chrome ─────────────────────────────── -->
+    <div class="slide-counter" id="slideCounter" aria-live="polite" aria-atomic="true">
+      1 / 7
+    </div>
+    <p class="nav-hint" id="navHint" aria-hidden="true">
+      ← → to navigate &nbsp;·&nbsp; F for full screen
+    </p>
+    <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+      <div class="progress-fill" id="progressFill" style="width: 14.29%"></div>
+    </div>
+
+  </div><!-- /.deck -->
+
+</div><!-- /.deck-wrapper -->
+
+
+<script>
+(function () {
+  'use strict';
+
+  const TOTAL = 7;
+  let cur = 0; // 0-indexed
+
+  const slides   = document.querySelectorAll('.slide');
+  const counter  = document.getElementById('slideCounter');
+  const fill     = document.getElementById('progressFill');
+  const hint     = document.getElementById('navHint');
+  const track    = fill.parentElement;
+
+  /* ── Theme persistence ──────────────────────────────────────────── */
+  const savedTheme = localStorage.getItem('s1-theme');
+  if (savedTheme === 'light') applyTheme('light');
+
+  document.getElementById('themeToggle').addEventListener('click', function (e) {
+    e.stopPropagation();
+    const next = document.documentElement.getAttribute('data-theme') === 'light'
+      ? 'dark' : 'light';
+    applyTheme(next);
+    localStorage.setItem('s1-theme', next);
+  });
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeToggle').textContent = t === 'light' ? 'Dark' : 'Light';
+  }
+
+  /* ── Slide engine ───────────────────────────────────────────────── */
+  function goTo(i) {
+    if (i < 0 || i >= TOTAL) return;
+    slides[cur].classList.remove('slide--active');
+    cur = i;
+    slides[cur].classList.add('slide--active');
+
+    const n = cur + 1;
+    counter.textContent = n + ' / ' + TOTAL;
+    fill.style.width = (n / TOTAL * 100).toFixed(2) + '%';
+    track.setAttribute('aria-valuenow', n);
+    dismissHint();
+  }
+
+  function next() { goTo(cur + 1); }
+  function prev() { goTo(cur - 1); }
+
+  /* ── Keyboard ───────────────────────────────────────────────────── */
+  document.addEventListener('keydown', function (e) {
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp':
+        e.preventDefault(); prev(); break;
+      case 'f': case 'F':
+        toggleFullscreen(); break;
+      case 'Home':
+        e.preventDefault(); goTo(0); break;
+      case 'End':
+        e.preventDefault(); goTo(TOTAL - 1); break;
+    }
+  });
+
+  /* ── Click to advance ───────────────────────────────────────────── */
+  document.getElementById('deck').addEventListener('click', function (e) {
+    if (e.target.closest('#themeToggle')) return;
+    next();
+  });
+
+  /* ── Full-screen ────────────────────────────────────────────────── */
+  function toggleFullscreen() {
+    const deck = document.getElementById('deck');
+    if (!document.fullscreenElement) {
+      deck.requestFullscreen().catch(function () {});
+    } else {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+
+  /* ── Nav hint dismissal ─────────────────────────────────────────── */
+  let hintDismissed = false;
+  function dismissHint() {
+    if (hintDismissed) return;
+    hintDismissed = true;
+    hint.classList.add('nav-hint--hidden');
+  }
+
+})();
+</script>
+
+</body>
+</html>
