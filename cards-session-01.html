@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 1 Scenario Workshop Cards — Staff Augmentation Readiness Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       DESIGN TOKENS — Corporate Craft (print-optimised)
+       Philosophy: structured authority, restrained warmth, ink-efficient
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* Neutrals */
+      --color-paper:             #FFFFFF;
+      --color-ink-primary:       #1A1A1A;
+      --color-ink-secondary:     #3D3D3D;
+      --color-ink-tertiary:      #777777;
+      --color-border-light:      #DEDEDE;
+      --color-border-medium:     #AAAAAA;
+      --color-bg-well:           #F5F5F5;
+      --color-quote-bg:          #F2F2F2;
+      --color-quote-border:      #999999;
+
+      /* Card accent colours — distinct in grayscale (~36%, ~48%, ~30%) */
+      --color-accent-card1:      #1A4F8A;   /* Navy blue */
+      --color-accent-card1-bg:   #EBF2FA;
+      --color-accent-card2:      #1A6B50;   /* Forest green */
+      --color-accent-card2-bg:   #EAF5F0;
+      --color-accent-card3:      #8B3A00;   /* Burnt sienna */
+      --color-accent-card3-bg:   #FAF1E8;
+
+      /* Typography */
+      --font-body:   'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono:   'Source Code Pro', 'Courier New', Courier, monospace;
+
+      /* Print font scale (pt) */
+      --fs-xs:       7.5pt;
+      --fs-sm:       9pt;
+      --fs-base:     10.5pt;
+      --fs-md:       11.5pt;
+      --fs-lg:       13pt;
+      --fs-xl:       16pt;
+      --fs-2xl:      22pt;
+
+      /* Weights */
+      --fw-normal:   400;
+      --fw-semi:     600;
+      --fw-bold:     700;
+
+      /* Leading */
+      --lh-tight:    1.2;
+      --lh-normal:   1.5;
+      --lh-relaxed:  1.65;
+
+      /* Tracking */
+      --ls-tight:    -0.01em;
+      --ls-normal:   0em;
+      --ls-wide:     0.06em;
+      --ls-wider:    0.11em;
+
+      /* Spacing (pt) */
+      --sp-1:  2pt;
+      --sp-2:  4pt;
+      --sp-3:  6pt;
+      --sp-4:  8pt;
+      --sp-5:  12pt;
+      --sp-6:  16pt;
+      --sp-7:  24pt;
+      --sp-8:  32pt;
+
+      /* Card geometry */
+      --card-w:          148mm;
+      --card-h:          210mm;
+      --card-pad-h:      13mm;
+      --card-pad-top:    10mm;
+      --card-pad-bot:    9mm;
+      --card-stripe:     5pt;
+      --card-radius:     2pt;
+
+      /* Borders */
+      --bw-hair:   0.5pt;
+      --bw-thin:   1pt;
+      --bw-mid:    1.5pt;
+
+      /* Screen shadow (suppressed in print) */
+      --shadow-card: 0 3px 14px rgba(0,0,0,0.12), 0 0 0 1pt rgba(0,0,0,0.06);
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       BASE RESET
+       ════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       SCREEN LAYOUT
+       ════════════════════════════════════════════════════════════════ */
+    body {
+      font-family: var(--font-body);
+      color: var(--color-ink-primary);
+      background: #DADADA;
+      padding: 48px 24px 72px;
+    }
+
+    /* ── Screen Header ───────────────────────────────────────────── */
+    .screen-header {
+      max-width: 580px;
+      margin: 0 auto 52px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #B8B8B8;
+    }
+
+    .sh-eyebrow {
+      font-size: 10px;
+      font-weight: var(--fw-semi);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .sh-title {
+      font-size: 26px;
+      font-weight: var(--fw-bold);
+      color: #111;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .sh-sub {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .sh-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-print {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: var(--fw-semi);
+      color: #FFF;
+      background: #1A1A1A;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.15s;
+    }
+    .btn-print:hover { background: #333; }
+
+    .sh-note {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ── Page wrapper (one per card) ─────────────────────────────── */
+    .page {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       CARD BASE
+       ════════════════════════════════════════════════════════════════ */
+    .card {
+      width: var(--card-w);
+      min-height: var(--card-h);
+      background: var(--color-paper);
+      box-shadow: var(--shadow-card);
+      border-radius: var(--card-radius);
+      display: flex;
+      flex-direction: column;
+      /* Left accent stripe */
+      border-left: var(--card-stripe) solid transparent;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Accent Variants ─────────────────────────────────────────── */
+    .card--c1 { border-left-color: var(--color-accent-card1); }
+    .card--c2 { border-left-color: var(--color-accent-card2); }
+    .card--c3 { border-left-color: var(--color-accent-card3); }
+
+    /* ════════════════════════════════════════════════════════════════
+       CARD HEADER
+       ════════════════════════════════════════════════════════════════ */
+    .card-header {
+      padding: var(--card-pad-top) var(--card-pad-h) var(--sp-5);
+      border-bottom: var(--bw-thin) solid var(--color-border-light);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .card--c1 .card-header { background: var(--color-accent-card1-bg); }
+    .card--c2 .card-header { background: var(--color-accent-card2-bg); }
+    .card--c3 .card-header { background: var(--color-accent-card3-bg); }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--sp-3);
+    }
+
+    .card-badge {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      line-height: var(--lh-tight);
+    }
+
+    .card--c1 .card-badge { color: var(--color-accent-card1); }
+    .card--c2 .card-badge { color: var(--color-accent-card2); }
+    .card--c3 .card-badge { color: var(--color-accent-card3); }
+
+    .card-number {
+      font-size: var(--fs-2xl);
+      font-weight: var(--fw-bold);
+      line-height: 1;
+      letter-spacing: var(--ls-tight);
+      opacity: 0.15;
+      align-self: flex-end;
+    }
+
+    .card--c1 .card-number { color: var(--color-accent-card1); }
+    .card--c2 .card-number { color: var(--color-accent-card2); }
+    .card--c3 .card-number { color: var(--color-accent-card3); }
+
+    .card-title {
+      font-size: var(--fs-xl);
+      font-weight: var(--fw-bold);
+      color: var(--color-ink-primary);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--ls-tight);
+    }
+
+    .card-session {
+      display: block;
+      margin-top: var(--sp-2);
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-normal);
+      color: var(--color-ink-tertiary);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       CARD BODY
+       ════════════════════════════════════════════════════════════════ */
+    .card-body {
+      padding: var(--sp-5) var(--card-pad-h) var(--card-pad-bot);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Section label ───────────────────────────────────────────── */
+    .sec-label {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      color: var(--color-ink-tertiary);
+      margin-bottom: var(--sp-3);
+    }
+
+    /* situation label stays neutral */
+    .discussion-section .sec-label,
+    .roleplay-section   .sec-label {
+      /* overridden per-card below */
+    }
+
+    .card--c1 .discussion-section .sec-label,
+    .card--c1 .roleplay-section   .sec-label { color: var(--color-accent-card1); }
+    .card--c2 .discussion-section .sec-label,
+    .card--c2 .roleplay-section   .sec-label { color: var(--color-accent-card2); }
+    .card--c3 .discussion-section .sec-label,
+    .card--c3 .roleplay-section   .sec-label { color: var(--color-accent-card3); }
+
+    /* ════════════════════════════════════════════════════════════════
+       SITUATION SECTION
+       ════════════════════════════════════════════════════════════════ */
+    .situation-section {
+      margin-bottom: var(--sp-5);
+    }
+
+    .situation-narrative {
+      font-size: var(--fs-base);
+      line-height: var(--lh-relaxed);
+      color: var(--color-ink-primary);
+    }
+
+    .situation-narrative + .quote-block { margin-top: var(--sp-4); }
+
+    .quote-block {
+      background: var(--color-quote-bg);
+      border-left: var(--bw-mid) solid var(--color-quote-border);
+      padding: var(--sp-4) var(--sp-5);
+      border-radius: 0 var(--card-radius) var(--card-radius) 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .quote-block p {
+      font-family: var(--font-mono);
+      font-size: 9.5pt;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--color-ink-primary);
+    }
+
+    .situation-followup {
+      margin-top: var(--sp-4);
+      font-size: var(--fs-base);
+      line-height: var(--lh-relaxed);
+      color: var(--color-ink-secondary);
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       DISCUSSION SECTION
+       ════════════════════════════════════════════════════════════════ */
+    .discussion-section {
+      border-top: var(--bw-thin) solid var(--color-border-light);
+      padding-top: var(--sp-5);
+      margin-bottom: var(--sp-5);
+    }
+
+    .discussion-list {
+      list-style: none;
+      counter-reset: disc;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .discussion-list li {
+      counter-increment: disc;
+      display: flex;
+      gap: var(--sp-3);
+      font-size: var(--fs-base);
+      line-height: var(--lh-normal);
+      color: var(--color-ink-primary);
+    }
+
+    .discussion-list li::before {
+      content: counter(disc) ".";
+      font-weight: var(--fw-bold);
+      font-size: var(--fs-base);
+      flex-shrink: 0;
+      width: 14pt;
+      line-height: var(--lh-normal);
+    }
+
+    .card--c1 .discussion-list li::before { color: var(--color-accent-card1); }
+    .card--c2 .discussion-list li::before { color: var(--color-accent-card2); }
+    .card--c3 .discussion-list li::before { color: var(--color-accent-card3); }
+
+    /* ════════════════════════════════════════════════════════════════
+       ROLE-PLAY SECTION
+       ════════════════════════════════════════════════════════════════ */
+    .roleplay-section {
+      margin-top: auto;
+      border-top: var(--bw-hair) dashed var(--color-border-medium);
+      padding-top: var(--sp-4);
+    }
+
+    .roleplay-text {
+      font-size: var(--fs-base);
+      font-style: italic;
+      line-height: var(--lh-normal);
+      color: var(--color-ink-secondary);
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       CARD FOOTER
+       ════════════════════════════════════════════════════════════════ */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--sp-3) var(--card-pad-h);
+      border-top: var(--bw-hair) solid var(--color-border-light);
+      margin-top: var(--sp-4);
+    }
+
+    .card-footer span {
+      font-size: var(--fs-xs);
+      color: var(--color-ink-tertiary);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════════════════════════════════════
+       PRINT STYLES
+       ════════════════════════════════════════════════════════════════ */
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: white;
+        padding: 0;
+        margin: 0;
+      }
+
+      .screen-header {
+        display: none;
+      }
+
+      .page {
+        display: block;
+        margin: 0;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .card {
+        width: 148mm;
+        height: 210mm;
+        min-height: 0;
+        max-height: 210mm;
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .btn-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Screen-only Header ──────────────────────────────────────── -->
+  <header class="screen-header">
+    <p class="sh-eyebrow">Staff Augmentation Readiness Training · Session 1</p>
+    <h1 class="sh-title">Scenario Workshop Cards</h1>
+    <p class="sh-sub">
+      "What Would You Do?" — Print and cut one set per group of 3–4 participants.
+    </p>
+    <div class="sh-actions">
+      <button class="btn-print" onclick="window.print()">Print Cards</button>
+      <span class="sh-note">3 cards · A5 format · One card per page</span>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CARD 1 — The Vague Assignment
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="page">
+    <article class="card card--c1" aria-label="Scenario Card 1: The Vague Assignment">
+
+      <header class="card-header">
+        <div class="header-top">
+          <span class="card-badge">Scenario Card 1</span>
+          <span class="card-number" aria-hidden="true">01</span>
+        </div>
+        <h2 class="card-title">The Vague Assignment</h2>
+        <span class="card-session">Session 1 · Mindset &amp; Cultural Intelligence</span>
+      </header>
+
+      <div class="card-body">
+
+        <section class="situation-section">
+          <p class="sec-label">Situation</p>
+          <p class="situation-narrative">
+            Your manager, Jake, sends you a Slack message on Monday morning:
+          </p>
+          <blockquote class="quote-block">
+            <p>"Hey, can you look into the performance issue on the dashboard? Let me know what you find."</p>
+          </blockquote>
+          <p class="situation-followup">
+            You are not sure which issue he means — there are three possible problems you are aware of.
+            Jake is in a meeting for the next two hours.
+          </p>
+        </section>
+
+        <section class="discussion-section">
+          <p class="sec-label">Discuss with your group</p>
+          <ol class="discussion-list">
+            <li>Do you wait for Jake to finish his meeting before doing anything?</li>
+            <li>Do you start investigating on your own? If so, which problem do you tackle first and why?</li>
+            <li>What do you say to Jake — and when do you say it?</li>
+          </ol>
+        </section>
+
+        <section class="roleplay-section">
+          <p class="sec-label">Role-Play</p>
+          <p class="roleplay-text">
+            One person plays you. One person plays Jake (coming out of the meeting). Act it out.
+          </p>
+        </section>
+
+      </div>
+
+      <footer class="card-footer">
+        <span>Mediusware · Staff Augmentation Training</span>
+        <span>Cut along edge</span>
+      </footer>
+
+    </article>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CARD 2 — The Blunt Message
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="page">
+    <article class="card card--c2" aria-label="Scenario Card 2: The Blunt Message">
+
+      <header class="card-header">
+        <div class="header-top">
+          <span class="card-badge">Scenario Card 2</span>
+          <span class="card-number" aria-hidden="true">02</span>
+        </div>
+        <h2 class="card-title">The Blunt Message</h2>
+        <span class="card-session">Session 1 · Mindset &amp; Cultural Intelligence</span>
+      </header>
+
+      <div class="card-body">
+
+        <section class="situation-section">
+          <p class="sec-label">Situation</p>
+          <p class="situation-narrative">
+            You submit a pull request with a feature you spent three days building.
+            Your US colleague, Sarah, reviews it and comments:
+          </p>
+          <blockquote class="quote-block">
+            <p>"This approach won't scale. The data model needs rethinking before we go further."</p>
+          </blockquote>
+          <p class="situation-followup">
+            No praise, no softening — just that.
+          </p>
+        </section>
+
+        <section class="discussion-section">
+          <p class="sec-label">Discuss with your group</p>
+          <ol class="discussion-list">
+            <li>How does this message make you feel?</li>
+            <li>Is Sarah being rude or unprofessional?</li>
+            <li>What do you write back?</li>
+          </ol>
+        </section>
+
+        <section class="roleplay-section">
+          <p class="sec-label">Role-Play</p>
+          <p class="roleplay-text">
+            One person plays you responding to Sarah in a Slack message or PR comment. Read it aloud.
+          </p>
+        </section>
+
+      </div>
+
+      <footer class="card-footer">
+        <span>Mediusware · Staff Augmentation Training</span>
+        <span>Cut along edge</span>
+      </footer>
+
+    </article>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CARD 3 — The Technical Disagreement
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="page">
+    <article class="card card--c3" aria-label="Scenario Card 3: The Technical Disagreement">
+
+      <header class="card-header">
+        <div class="header-top">
+          <span class="card-badge">Scenario Card 3</span>
+          <span class="card-number" aria-hidden="true">03</span>
+        </div>
+        <h2 class="card-title">The Technical Disagreement</h2>
+        <span class="card-session">Session 1 · Mindset &amp; Cultural Intelligence</span>
+      </header>
+
+      <div class="card-body">
+
+        <section class="situation-section">
+          <p class="sec-label">Situation</p>
+          <p class="situation-narrative">
+            In a sprint planning meeting, your US tech lead proposes a solution to a problem.
+            You have worked with this pattern before and know it has a significant drawback
+            that will cause problems in 4–6 weeks.
+            No one else in the meeting is raising the concern.
+          </p>
+        </section>
+
+        <section class="discussion-section">
+          <p class="sec-label">Discuss with your group</p>
+          <ol class="discussion-list">
+            <li>Do you stay quiet and implement what you are told?</li>
+            <li>Do you speak up? If so, exactly what do you say?</li>
+            <li>What if the tech lead pushes back on your concern and says they've already decided?</li>
+          </ol>
+        </section>
+
+        <section class="roleplay-section">
+          <p class="sec-label">Role-Play</p>
+          <p class="roleplay-text">
+            One person speaks up in the meeting. One person plays the tech lead.
+          </p>
+        </section>
+
+      </div>
+
+      <footer class="card-footer">
+        <span>Mediusware · Staff Augmentation Training</span>
+        <span>Cut along edge</span>
+      </footer>
+
+    </article>
+  </div>
+
+</body>
+</html>
